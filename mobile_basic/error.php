@@ -30,7 +30,7 @@ $jqm_jqm = $base.'/vendor/jqm/jquery.mobile-'.$jqmVer.'.min.js';
 
 ?>
 <!doctype html>
-<html>
+<html lang="<?php echo $this->language; ?>">
 <head>
 <?php include dirname(__FILE__).'/includes/common-headers.php'; ?>
 	<title><?php echo $this->error->getCode(); ?> - <?php echo $this->title; ?></title>

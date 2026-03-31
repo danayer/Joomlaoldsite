@@ -45,7 +45,7 @@ defined('_JEXEC') or die;
 		
 		<div id="techinfo">
             <p><?php echo JText::_('JERROR_LAYOUT_PLEASE_CONTACT_THE_SYSTEM_ADMINISTRATOR'); ?>.</p>
-			<div></dv><p><?php echo $this->error->getMessage(); ?></p></div>
+			<div><p><?php echo $this->error->getMessage(); ?></p></div>
 			<p><?php if ($this->debug) : echo $this->renderBacktrace(); endif; ?></p>
 		</div>
         </div>

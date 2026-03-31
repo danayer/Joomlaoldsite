@@ -35,6 +35,7 @@ defined( '_JEXEC' ) or die( 'Restricted access' );
 
 <!-- BEGIN #out -->
 <div id="out">
+	<a href="#main-content" class="skip-link"><?php echo JText::_('TPL_ACCESSIBILITY_SKIP_TO_CONTENT'); ?></a>
 	<!-- BEGIN #access -->
 	<h2 class="text_only"><?php echo JText::_('TPL_ACCESSIBILITY_VIEW_SETTINGS'); ?></h2>
 	
@@ -95,7 +96,7 @@ defined( '_JEXEC' ) or die( 'Restricted access' );
 
 
 	<!-- BEGIN #nav -->
-	<div class="nav">
+	<nav class="nav" aria-label="<?php echo JText::_('TPL_ACCESSIBILITY_SITE_NAVIGATION'); ?>">
 		<?php
 		$app = & JFactory::getApplication();
 		$siteName = $app->getCfg('sitename');
@@ -108,7 +109,7 @@ defined( '_JEXEC' ) or die( 'Restricted access' );
 		<jdoc:include type="modules" name="position-1-vi" style="xhtml" />
 		<jdoc:include type="modules" name="position-2-vi" style="xhtml" />
 		
-	</div>
+	</nav>
 	<!-- END #nav -->
 	
 	
@@ -126,12 +127,12 @@ $content_width="800px";
 
 	
 <!-- BEGIN #page -->
-	<div class="page" style=width:<?php echo $content_width;?>>
+	<main id="main-content" class="page" style="width:<?php echo $content_width;?>">
 		
 		<jdoc:include type="message" />
 		<jdoc:include type="component" />
 
-	</div>
+	</main>
 <!-- END #page -->
 
 <div style="clear:both;">
@@ -140,10 +141,10 @@ $content_width="800px";
 
 
 <!-- BEGIN #footer -->
-<div class="footer">
+<footer class="footer" role="contentinfo">
 		
 		<jdoc:include type="modules" name="position-3-vi" style="none" />
-</div>
+</footer>
 	<!-- END #footer -->
 	
 </div>

@@ -11,6 +11,7 @@ $canEdit	= $this->item->params->get('access-edit');
 $user		= JFactory::getUser();
 
 $cur_url = (!empty($_SERVER['HTTPS'])) ? "https://".$_SERVER['SERVER_NAME'].$_SERVER['REQUEST_URI'] : "http://".$_SERVER['SERVER_NAME'].$_SERVER['REQUEST_URI'];
+$cur_url_escaped = htmlspecialchars($cur_url, ENT_QUOTES, 'UTF-8');
 
 // OpenGraph support
 $template_config = new JConfig();
@@ -199,10 +200,10 @@ $doc->setMetaData( 'og:description', $og_desc );
 	<?php endif; ?>
 	
     <gavern:social><div id="gkSocialAPI"></gavern:social>
-		<fb:like href="<?php echo $cur_url; ?>" GK_FB_LIKE_SETTINGS></fb:like>
-		<a href="http://twitter.com/share" class="twitter-share-button" data-text="<?php echo $this->item->title; ?>" data-url="<?php $cur_url; ?>" GK_TWEET_BTN_SETTINGS>Tweet</a>
-		<a class="DiggThisButton GK_DIGG_SETTINGS" href="<?php echo $cur_url; ?>"></a>
-		<a href="http://www.google.com/buzz/post" class="google-buzz-button" title="<?php echo JText::_('TPL_GK_CORPORATE2_GOOGLE_BUZZ_TITLE'); ?>" GK_BUZZ_BTN_SETTINGS data-url="<?php echo $cur_url; ?>"></a>
+		<fb:like href="<?php echo $cur_url_escaped; ?>" GK_FB_LIKE_SETTINGS></fb:like>
+		<a href="http://twitter.com/share" class="twitter-share-button" data-text="<?php echo htmlspecialchars($this->item->title, ENT_QUOTES, 'UTF-8'); ?>" data-url="<?php echo $cur_url_escaped; ?>" GK_TWEET_BTN_SETTINGS>Tweet</a>
+		<a class="DiggThisButton GK_DIGG_SETTINGS" href="<?php echo $cur_url_escaped; ?>"></a>
+		<a href="http://www.google.com/buzz/post" class="google-buzz-button" title="<?php echo JText::_('TPL_GK_CORPORATE2_GOOGLE_BUZZ_TITLE'); ?>" GK_BUZZ_BTN_SETTINGS data-url="<?php echo $cur_url_escaped; ?>"></a>
 		<a href="http://www.delicious.com/save" onclick="window.open('http://www.delicious.com/save?v=5&noui&jump=close&url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title), 'delicious','toolbar=no,width=550,height=550'); return false;" class="deliciousBtn" title="<?php echo JText::_('TPL_GK_CORPORATE2_DELICIOUS_TITLE'); ?>"></a>
 		<a href="http://www.instapaper.com/hello2?url=<?php echo urlencode($cur_url); ?>&amp;title=<?php echo urlencode($this->item->title); ?>" class="instapaperBtn" title="<?php echo JText::_('TPL_GK_CORPORATE2_INSTAPAPER_TITLE'); ?>"></a>
 	<gavern:social><div class="clr"></div></div></gavern:social>

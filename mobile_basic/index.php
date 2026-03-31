@@ -116,7 +116,7 @@ if($hasPanel)
 
 ?>
 <!doctype html>
-<html>
+<html lang="<?php echo $this->language; ?>">
 <head>
 <?php include dirname(__FILE__).'/includes/common-headers.php'; ?>
 <jdoc:include type="mjhead" />

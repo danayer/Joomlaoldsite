@@ -28,7 +28,7 @@ $this->API->addFavicon($favicon_image);
 if($this->browser->get('browser') != 'ie6') {
 	// check the color version
 	$template_style = '';
-	if($this->getParam("stylearea", 1)) $template_style = (isset($_COOKIE['gk3_style']) ? $_COOKIE['gk3_style'] : $this->getParam("template_color", 1));
+	if($this->getParam("stylearea", 1)) $template_style = (isset($_COOKIE['gk3_style']) ? (int)$_COOKIE['gk3_style'] : $this->getParam("template_color", 1));
 	else $template_style = $this->getParam("template_color", 1);
 	// load the CSS files
 	if($this->getParam('reset_css', '') != '') {

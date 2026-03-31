@@ -13,7 +13,7 @@
 <meta name="HandheldFriendly" content="True">
 <meta name="MobileOptimized" content="<?php echo $mjDevice->screenwidth; ?>">
 <?php if(!isset($this->params) || !$this->params->get('zoom')) : ?>
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <?php else: ?>
 <meta name="viewport" content="width=device-width">
 <?php endif; ?>
