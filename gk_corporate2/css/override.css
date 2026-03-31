@@ -9,3 +9,277 @@
 */
 
 /* Here you can include your override CSS styles */
+
+/* =========================================================
+   Visual Enhancements Override — gk_corporate2
+   Compatible with Joomla 1.6+. All rules use CSS2/CSS3
+   features that degrade gracefully on older browsers.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. BASE TYPOGRAPHY & SMOOTHING
+   --------------------------------------------------------- */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Smooth link transitions */
+a {
+    -webkit-transition: color 0.2s ease, background-color 0.2s ease;
+    -moz-transition:    color 0.2s ease, background-color 0.2s ease;
+    -o-transition:      color 0.2s ease, background-color 0.2s ease;
+    transition:         color 0.2s ease, background-color 0.2s ease;
+}
+
+/* ---------------------------------------------------------
+   2. BUTTONS & READ-ON LINKS
+   --------------------------------------------------------- */
+a.readon,
+input[type="submit"],
+input[type="button"],
+.adminform button,
+button[type="submit"],
+.button {
+    -webkit-border-radius: 3px;
+    -moz-border-radius:    3px;
+    border-radius:         3px;
+    -webkit-transition: background-color 0.2s ease, opacity 0.2s ease, -webkit-box-shadow 0.2s ease;
+    -moz-transition:    background-color 0.2s ease, opacity 0.2s ease, -moz-box-shadow 0.2s ease;
+    -o-transition:      background-color 0.2s ease, opacity 0.2s ease;
+    transition:         background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+a.readon:hover,
+a.readon:focus,
+input[type="submit"]:hover,
+input[type="submit"]:focus,
+input[type="button"]:hover,
+input[type="button"]:focus,
+.button:hover,
+.button:focus {
+    opacity: 0.88;
+    -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    -moz-box-shadow:    0 1px 3px rgba(0, 0, 0, 0.25);
+    box-shadow:         0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------------------------------------------------------
+   3. FORM INPUTS
+   --------------------------------------------------------- */
+input,
+select,
+textarea,
+.inputbox {
+    -webkit-border-radius: 3px;
+    -moz-border-radius:    3px;
+    border-radius:         3px;
+    -webkit-transition: border-color 0.18s ease, -webkit-box-shadow 0.18s ease;
+    -moz-transition:    border-color 0.18s ease, -moz-box-shadow 0.18s ease;
+    -o-transition:      border-color 0.18s ease;
+    transition:         border-color 0.18s ease, box-shadow 0.18s ease;
+}
+input:focus,
+textarea:focus,
+.inputbox:focus,
+select:focus {
+    border-color: #2e78c2;
+    outline: none;
+    -webkit-box-shadow: 0 0 4px rgba(46, 120, 194, 0.35);
+    -moz-box-shadow:    0 0 4px rgba(46, 120, 194, 0.35);
+    box-shadow:         0 0 4px rgba(46, 120, 194, 0.35);
+}
+
+/* ---------------------------------------------------------
+   4. MODULE BOXES  (sidebar & bottom sections)
+   --------------------------------------------------------- */
+#gkWrap2 .box,
+#gkWrap2 .box_menu,
+#gkWrap2 .box_text {
+    -webkit-border-radius: 0 0 4px 0;
+    -moz-border-radius:    0 0 4px 0;
+    border-radius:         0 0 4px 0;
+    -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow:    1px 1px 4px rgba(0, 0, 0, 0.08);
+    box-shadow:         1px 1px 4px rgba(0, 0, 0, 0.08);
+}
+#gkWrap3 .box,
+#gkWrap3 .box_menu,
+#gkWrap3 .box_text {
+    -webkit-border-radius: 0 0 4px 0;
+    -moz-border-radius:    0 0 4px 0;
+    border-radius:         0 0 4px 0;
+    -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.06);
+    -moz-box-shadow:    1px 1px 4px rgba(0, 0, 0, 0.06);
+    box-shadow:         1px 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Module box list items — subtle hover highlight */
+#gkWrap2 .box li,
+#gkWrap3 .box li {
+    -webkit-transition: background-color 0.15s ease, padding-left 0.15s ease;
+    -moz-transition:    background-color 0.15s ease, padding-left 0.15s ease;
+    -o-transition:      background-color 0.15s ease, padding-left 0.15s ease;
+    transition:         background-color 0.15s ease, padding-left 0.15s ease;
+}
+#gkWrap2 .box li:hover,
+#gkWrap3 .box li:hover {
+    background-color: rgba(46, 120, 194, 0.07);
+    padding-left: 18px;
+}
+
+/* ---------------------------------------------------------
+   5. BREADCRUMB
+   --------------------------------------------------------- */
+#gkBreadcrumb {
+    -webkit-border-radius: 0 0 3px 3px;
+    -moz-border-radius:    0 0 3px 3px;
+    border-radius:         0 0 3px 3px;
+    border-top: 2px solid #2e78c2;
+    background: -webkit-linear-gradient(top, #e8e5e3 0%, #dddad8 100%);
+    background: -moz-linear-gradient(top, #e8e5e3 0%, #dddad8 100%);
+    background: -o-linear-gradient(top, #e8e5e3 0%, #dddad8 100%);
+    background: linear-gradient(to bottom, #e8e5e3 0%, #dddad8 100%);
+    -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    -moz-box-shadow:    0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow:         0 1px 3px rgba(0, 0, 0, 0.1);
+}
+#gkBreadcrumb a {
+    -webkit-transition: color 0.15s ease;
+    -moz-transition:    color 0.15s ease;
+    -o-transition:      color 0.15s ease;
+    transition:         color 0.15s ease;
+}
+
+/* ---------------------------------------------------------
+   6. COMPONENT CONTENT AREA
+   --------------------------------------------------------- */
+#gkComponentWrap {
+    -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow:    0 1px 5px rgba(0, 0, 0, 0.08);
+    box-shadow:         0 1px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------------------------------------------------------
+   7. MENU — hover transitions
+   --------------------------------------------------------- */
+div.gk-menu > ul.level0 > li > a,
+div#gkDropMain > ul > li > a {
+    -webkit-transition: background-color 0.18s ease, color 0.18s ease;
+    -moz-transition:    background-color 0.18s ease, color 0.18s ease;
+    -o-transition:      background-color 0.18s ease, color 0.18s ease;
+    transition:         background-color 0.18s ease, color 0.18s ease;
+    -webkit-border-radius: 2px 2px 0 0;
+    -moz-border-radius:    2px 2px 0 0;
+    border-radius:         2px 2px 0 0;
+}
+
+/* Dropdown child content — slightly sharper shadow */
+div.gk-menu > ul.level0 > li > .childcontent {
+    -webkit-box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.22);
+    -moz-box-shadow:    2px 2px 6px rgba(0, 0, 0, 0.22);
+    box-shadow:         2px 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------------------------------------------------------
+   8. FOOTER
+   --------------------------------------------------------- */
+#gkFooter {
+    border-top: 1px solid rgba(151, 145, 137, 0.3);
+    padding-top: 6px;
+}
+#gkFooter a {
+    -webkit-transition: color 0.15s ease;
+    -moz-transition:    color 0.15s ease;
+    -o-transition:      color 0.15s ease;
+    transition:         color 0.15s ease;
+}
+
+/* ---------------------------------------------------------
+   9. BOTTOM SECTION MODULE HEADINGS
+   --------------------------------------------------------- */
+#gkBottom1 .box h3,
+#gkBottom2 .box h3 {
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------
+   10. SEARCH BOX
+   --------------------------------------------------------- */
+#mod-search-searchword {
+    -webkit-border-radius: 3px 0 0 3px;
+    -moz-border-radius:    3px 0 0 3px;
+    border-radius:         3px 0 0 3px;
+}
+
+/* ---------------------------------------------------------
+   11. TABLE CELLS — subtle dividers
+   --------------------------------------------------------- */
+td {
+    border-bottom: 1px solid #f0edea;
+}
+th {
+    border-bottom: 2px solid #dddad8;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* ---------------------------------------------------------
+   12. HR separator
+   --------------------------------------------------------- */
+hr {
+    background: -webkit-linear-gradient(left, transparent, #c8c3be 30%, #c8c3be 70%, transparent);
+    background: -moz-linear-gradient(left, transparent, #c8c3be 30%, #c8c3be 70%, transparent);
+    background: -o-linear-gradient(left, transparent, #c8c3be 30%, #c8c3be 70%, transparent);
+    background: linear-gradient(to right, transparent, #c8c3be 30%, #c8c3be 70%, transparent);
+    border: none;
+    height: 1px;
+}
+
+/* ---------------------------------------------------------
+   13. IMAGES — gentle fade-in on hover
+   --------------------------------------------------------- */
+img {
+    -webkit-transition: opacity 0.2s ease;
+    -moz-transition:    opacity 0.2s ease;
+    -o-transition:      opacity 0.2s ease;
+    transition:         opacity 0.2s ease;
+}
+a:hover img {
+    opacity: 0.88;
+}
+
+/* ---------------------------------------------------------
+   14. LOGIN POPUP BOX
+   --------------------------------------------------------- */
+#gkButtonLogin.popup {
+    -webkit-border-radius: 4px;
+    -moz-border-radius:    4px;
+    border-radius:         4px;
+    -webkit-box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    -moz-box-shadow:    2px 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow:         2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------------------------------------------------------
+   15. PAGE TOP BAR — subtle separator
+   --------------------------------------------------------- */
+#gkPageTop {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+#gkPageTop a {
+    -webkit-transition: color 0.15s ease;
+    -moz-transition:    color 0.15s ease;
+    -o-transition:      color 0.15s ease;
+    transition:         color 0.15s ease;
+}
+#gkPageTop a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* End of Visual Enhancements Override */
