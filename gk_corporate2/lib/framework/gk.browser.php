@@ -53,8 +53,24 @@ class GKBrowser {
                     break;
                 case 'safari':
                 case 'konqueror':
+                case 'chrome': // newer JBrowser versions may return 'chrome' directly
                     if (preg_match('/chrome/i', $browser->getAgentString())) {
-                        $result->set('browser', 'chrome');
+                        // Chrome on Android still includes "Android" and "Mobile" in its UA
+                        if (preg_match('/android/i', $browser->getAgentString())) {
+                            $result->set('browser', 'android');
+                            $result->set('mobile', true);
+                        } elseif (preg_match('/iphone|ipod/i', $browser->getAgentString())) {
+                            $result->set('browser', 'iphone');
+                            $result->set('mobile', true);
+                        } elseif (preg_match('/\bMobile\b/i', $browser->getAgentString())) {
+                            // Generic mobile Chrome / WebView
+                            $result->set('browser', 'handheld');
+                            $result->set('mobile', true);
+                        } else {
+                            $result->set('browser', 'chrome');
+                            $result->set('mobile', false);
+                            $result->set('css3', true);
+                        }
                     } else {
                         if (preg_match('/android/i', $browser->getAgentString())) {
                             $result->set('browser', 'android');
@@ -124,7 +140,27 @@ class GKBrowser {
                 	break;
             }
         }
-        
+
+        // Safety net: if mobile was not explicitly detected yet, check UA for known
+        // mobile device tokens. This catches modern browsers (Edge, Samsung Internet,
+        // Firefox on Android, etc.) that JBrowser may not identify correctly.
+        // Note: checks === null so it never overwrites an explicit mobile=false.
+        if ($result->get('mobile') === null) {
+            $ua = $browser->getAgentString();
+            if (preg_match('/\b(Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Opera Mobi|Windows Phone|webOS|Kindle|Silk)\b/i', $ua, $mobileMatch)) {
+                $token = strtolower($mobileMatch[1]);
+                if ($token === 'android') {
+                    $result->set('browser', 'android');
+                } elseif ($token === 'iphone' || $token === 'ipod') {
+                    $result->set('browser', 'iphone');
+                } else {
+                    $result->set('browser', 'handheld');
+                }
+                $result->set('mobile', true);
+                $result->set('css3', false);
+            }
+        }
+
         if(isset($_COOKIE['gkGavernMobile'.JText::_('TPL_GK_PENGUINMAIL_NAME')]) && 
         	$_COOKIE['gkGavernMobile'.JText::_('TPL_GK_PENGUINMAIL_NAME')] == 'desktop') {
         	$result->set('mobile', false);
